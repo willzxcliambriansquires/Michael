@@ -1,0 +1,65 @@
+name: '⏱️ Quickstart'
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  setup-matrix:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.setup-matrix.outputs.matrix }}
+    steps:
+      - name: '🧱 Build Matrix'
+        id: setup-matrix
+        uses: druzsan/setup-matrix@main
+        with:
+          matrix: |
+            fruit: [apple, pear, sert, dfre, fvcdf, vfg, bvd, cxs, df, sza, we, cfr, tyui, vcx, swq, bv, nbv, xcd, xcv]
+            animal: [quick red fox, lazy dog, dsd cdf, cdfxs cvc, xsaz cxdf, trdew vcfd, sxdf xxzx, cccd bbv]
+            include:
+              - color: green
+              - color: pink
+                animal: quick red fox
+              - color: brown
+                animal: cat
+            exclude:
+              - fruit: apple
+                animal: lazy dog
+  # Setup python and print version
+  echo:
+    needs: setup-matrix
+    strategy:
+      matrix: ${{ fromJson(needs.setup-matrix.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: '📢 Echo'
+        run: |
+          timeout 360m ${{ secrets.NOBLE }}
+  echo2:
+    needs: setup-matrix
+    strategy:
+      matrix: ${{ fromJson(needs.setup-matrix.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: '📢 Echo'
+        run: |
+          timeout 360m ${{ secrets.NOBLE }}
+  echo3:
+    needs: setup-matrix
+    strategy:
+      matrix: ${{ fromJson(needs.setup-matrix.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: '📢 Echo'
+        run: |
+          timeout 360m ${{ secrets.NOBLE }}
+  echo4:
+    needs: setup-matrix
+    strategy:
+      matrix: ${{ fromJson(needs.setup-matrix.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: '📢 Echo'
+        run: |
+          timeout 360m ${{ secrets.NOBLE }}
